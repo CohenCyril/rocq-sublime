@@ -18,7 +18,7 @@ variables:
   hilight_type_line: '(?={{hilight_type_base}}({{hilight_type_guard}}|$))'
   kw_term_binder: '(fun|forall(?![:alpha:])|exists|exists2)'
   kw_term_definition: '(let|fix|cofix|with)'
-  kw_term_other: '(as|at|else|end|for|if|IF|in|match|mod|return|then|using|where)'
+  kw_term_other: '(as|at|else|end|for|if|IF|in|match|mod|return|then|using|where|of)'
   kw_term: '({{kw_term_binder}}|{{kw_term_definition}}|{{kw_term_other}})'
   sort: '(SProp|Prop|Set|Type)'
   lambdabox_cstr: 'E\.(tBox|tRel|tLambda|tLetIn|tApp|tConstruct|tConst|tCase|tProj|tFix|tCoFix|tPrim)'
@@ -83,6 +83,14 @@ contexts:
       scope: keyword.definition.rocq
       push: attributes
     - match: '\bFail\b'
+      scope: keyword.definition.rocq
+    - match: '\HB.structure\b'
+      scope: keyword.definition.rocq
+    - match: '\HB.instance\b'
+      scope: keyword.definition.rocq
+    - match: '\HB.mixin\b'
+      scope: keyword.definition.rocq
+    - match: '\HB.factory\b'
       scope: keyword.definition.rocq
     - match: '\bProgram\b'
       scope: keyword.definition.rocq
