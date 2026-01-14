@@ -98,6 +98,10 @@ contexts:
       scope: keyword.definition.rocq
     - match: '\HB.end\b'
       scope: keyword.definition.rocq
+    - match: '\HB.builders\b'
+      scope: keyword.definition.rocq
+    - match: '\HB.end\b'
+      scope: keyword.definition.rocq
     - match: '\bProgram\b'
       scope: keyword.definition.rocq
     - match: '\bPolymorphic\b'
