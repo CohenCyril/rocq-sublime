@@ -123,6 +123,30 @@
     </dict>
     <dict>
       <key>name</key>
+      <string>Keyword</string>
+      <key>scope</key>
+      <string>support.tactic.rocq</string>
+      <key>settings</key>
+      <dict>
+        <!-- Tactic-->
+        <key>foreground</key>
+        <string>#000080</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Keyword</string>
+      <key>scope</key>
+      <string>support.finisher.rocq</string>
+      <key>settings</key>
+      <dict>
+        <!-- Tactic finisher -->
+        <key>foreground</key>
+        <string>#FF0000</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
       <string>Sort</string>
       <key>scope</key>
       <string>support.type.rocq</string>
@@ -352,12 +376,12 @@
       <string>invalid, invalid.illegal</string>
       <key>settings</key>
       <dict>
-        <key>foreground</key>
-        <string>#ff0000</string>
+        <!-- <key>foreground</key> -->
+        <!-- <string>#ff0000</string> -->
         <key>background</key>
         <string>#FFAE57</string>
-        <key>fontStyle</key>
-        <string>underline</string>
+        <!-- <key>fontStyle</key> -->
+        <!-- <string>underline</string> -->
       </dict>
     </dict>
     <dict>

@@ -16,7 +16,7 @@ variables:
   hilight_type_guard: '(?:[,.:)}\]|&]|=>)'
   hilight_type: '(?={{hilight_type_base}}{{hilight_type_guard}})'
   hilight_type_line: '(?={{hilight_type_base}}({{hilight_type_guard}}|$))'
-  kw_term_binder: '(fun|forall(?![:alpha:])|exists|exists2)'
+  kw_term_binder: '(fun|\\forall|forall(?![:alpha:])|exists|exists2)'
   kw_term_definition: '(let|fix|cofix|with)'
   kw_term_other: '(as|at|else|end|for|if|IF|in|match|mod|return|then|using|where|of)'
   kw_term: '({{kw_term_binder}}|{{kw_term_definition}}|{{kw_term_other}})'
@@ -49,9 +49,11 @@ variables:
   kw_other: '(Proof|Print|About|Check|Compute|Goal|Require|{{kw_metarocq}})'
   option: '(Extraction|Optimize)' 
   extract_option: '(Constant(s)?|Inline|Inductive)' 
-  kw_command: '({{kw_declaration}}|{{kw_definition}}|{{kw_inductive}}|{{kw_record}}|{{kw_notation}}|{{kw_qed}}|{{kw_require}}|{{kw_other}})'
-  tactic: '(admit|apply|assert|assumption|auto|autounfold|case|clear|compute|constructor|contradiction|dependent|destruct|discriminate|do|eapply|eauto|easy''?|exfalso|pose|elim|exact|exists|firstorder|generalize|give_up|induction|injection|inversion|into|intros|intro|intuition|omega|pattern|refine|reflexivity|rename|remember|repeat|replace|revert|rewrite|ring|set|simpl|specialize|split|symmetry|subst|tauto|trivial|try|unfold)'
-  # command_other: '(About|Add|Admit|All|Arguments|Assumptions|Back|BackTo|Bind|Blacklist|Canonical|Cd|Check|Class|Classes|Close|Coercion|Coercions|Collection|Combined|Constant|Constraint|Constructor|Constructors|Context|Create|Cumulative|Declare|Delimit|Derive|Drop|End|Existential|Existing|Extract|Extraction|Fail|Field|File|Focus|Function|Functional|Generalizable|Global|Grab|Grammar|Graph|Guarded|Haskell|Heap|Hint|HintDb|Hints|Identity|If|Immediate|Implicit|Implicits|Include|Infix|Info|Initial|Inline|Inlined|Inspect|Instance|Inversion|Language|Left|Libraries|Library|Load|LoadPath|Local|Locate|Ltac|ML|Module|Modules|Monomorphic|Morphism|Next|No|NoInline|NonCumulative|Notation|OCaml|Obligation|Obligations|Opaque|Open|Optimize|Options|Parametric|Path|Paths|Polymorphic|Prenex|Preterm|Print|Printing|Profile|Program|Pwd|Quit|Rec|Record|Records|Recursive|Redirect|Reduction|Relation|Remove|Reset|Resolve|Restart|Rewrite|Right|Ring|Scheme|Scope|Search|SearchHead|SearchPattern|Separate|Set|Setoid|Section|Show|Signatures|Solve|Step|Strategy|Structure|Table|Tactic|Test|TestCompile|Time|Timeout|Transparent|Type|Typeclasses|Types|Undelimit|Undo|Unfocus|Unfocused|Unfold|Universe|Universes|Unset|Unshelve|Variant|View|Visibility)'
+  tactic: '(admit|apply|assert|assumption|auto|autounfold|case|clear|compute|constructor|contradiction|dependent|destruct|discriminate|do|eapply|eauto|easy''?|exfalso|pose|elim|exists|firstorder|generalize|give_up|induction|injection|inversion|into|intros|intro|intuition|omega|pattern|refine|rename|remember|repeat|replace|revert|rewrite|ring|set|simpl|specialize|split|symmetry|subst|tauto|trivial|try|unfold|move)'
+  finisher:
+  '(by|now|reflexivity|exact)'
+  command_other: '(About|Add|Admit|All|Arguments|Assumptions|Back|BackTo|Bind|Blacklist|Canonical|Cd|Check|Class|Classes|Close|Coercion|Coercions|Collection|Combined|Constant|Constraint|Constructor|Constructors|Context|Create|Cumulative|Declare|Delimit|Derive|Drop|End|Existential|Existing|Extract|Extraction|Fail|Field|File|Focus|Function|Functional|Generalizable|Global|Grab|Grammar|Graph|Guarded|Haskell|Heap|Hint|HintDb|Hints|Identity|If|Immediate|Implicit|Implicits|Include|Infix|Info|Initial|Inline|Inlined|Inspect|Instance|Inversion|Language|Left|Libraries|Library|Load|LoadPath|Local|Locate|Ltac|ML|Module|Modules|Monomorphic|Morphism|Next|No|NoInline|NonCumulative|Notation|OCaml|Obligation|Obligations|Opaque|Open|Optimize|Options|Parametric|Path|Paths|Polymorphic|Prenex|Preterm|Print|Printing|Profile|Program|Pwd|Quit|Rec|Record|Records|Recursive|Redirect|Reduction|Relation|Remove|Reset|Resolve|Restart|Rewrite|Right|Ring|Scheme|Scope|Search|SearchHead|SearchPattern|Separate|Set|Setoid|Section|Show|Signatures|Solve|Step|Strategy|Structure|Table|Tactic|Test|TestCompile|Time|Timeout|Transparent|Type|Typeclasses|Types|Undelimit|Undo|Unfocus|Unfocused|Unfold|Universe|Universes|Unset|Unshelve|Variant|View|Visibility)'
+  kw_command: '({{kw_declaration}}|{{kw_definition}}|{{kw_inductive}}|{{kw_record}}|{{kw_notation}}|{{kw_qed}}|{{kw_require}}|{{kw_other}}|{{command_other}})'
 
 contexts:
   prototype:
@@ -84,13 +86,13 @@ contexts:
       push: attributes
     - match: '\bFail\b'
       scope: keyword.definition.rocq
-    - match: '\HB.structure\b'
+    - match: '\bHB.structure\b'
       scope: keyword.definition.rocq
-    - match: '\HB.instance\b'
+    - match: '\bHB.instance\b'
       scope: keyword.definition.rocq
-    - match: '\HB.mixin\b'
+    - match: '\bHB.mixin\b'
       scope: keyword.definition.rocq
-    - match: '\HB.factory\b'
+    - match: '\bHB.factory\b'
       scope: keyword.definition.rocq
     - match: '\bProgram\b'
       scope: keyword.definition.rocq
@@ -98,6 +100,8 @@ contexts:
       scope: keyword.definition.rocq
     - match: '\bCumulative\b'
       scope: keyword.definition.rocq      
+    - match: '\b{{command_other}}\b'
+      scope: keyword.definition.rocq
     - match: '\b{{kw_definition}}\b'
       scope: keyword.definition.rocq
       push: definition
@@ -211,8 +215,10 @@ contexts:
     - match: '\b(repeat|try|do){{b}}'
       scope: support.function.rocq
     - match: '\b{{tactic}}{{b}}'
-      scope: support.function.rocq
+      scope: support.tactic.rocq
       push: tactic_term
+    - match: '\b{{finisher}}{{b}}'
+      scope: support.finisher.rocq
     - match: '{{ident}}'
       scope: variable.function.rocq
       push: tactic_term
@@ -439,7 +445,7 @@ contexts:
     - include: binders_type
 
   inductive_type:
-    - match: '\bwith{{b}}'
+    - match: '\bwith{{b}}\b'
       scope: keyword.rocq
       push: inductive_decl
     - match: '\|'
@@ -452,7 +458,7 @@ contexts:
   constructors:
     - match: '\|'
       scope: keyword.operator.rocq
-    - match: '\bwith{{b}}'
+    - match: '\bwith{{b}}\b'
       scope: keyword.rocq
       pop: true
     - match: '\b{{qident}}\b'
@@ -516,9 +522,8 @@ contexts:
     - match: '\{'
       scope: punctuation.section.braces.begin.rocq
       push: binder_brace
-    - match: 'of'
+    - match: '\bof\b'
       scope: keyword.operator.rocq
-      set: term
     - match: '\b{{ident}}\b'
       scope: variable.parameter.rocq
     - match: '{{colon}}'
@@ -534,8 +539,10 @@ contexts:
     - match: '\b{{qident}}\b'
       scope: entity.name.function.rocq
       push: definition_aux
-    - match: \bwith{{b}}'
+    - match: \bwith{{b}}\b'
       scope: keyword.operator.rocq
+    # - match: \bof{{b}}\b'
+    #   scope: keyword.operator.rocq
     # - match: '(?=\S)'
     #  set: binders
 
